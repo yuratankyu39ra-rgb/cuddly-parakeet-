@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>森町さくら識別アプリ 003</title>
+    <link rel="stylesheet" href="./styles.css?v=1" />
+  </head>
+
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <p class="eyebrow">Hokkaido Mori Town</p>
+        <h1>さくらレンズ</h1>
+        <p class="lead">
+          カメラを桜に向けると、AI判定の割合がリアルタイムで変化します。
+          ソメイヨシノとオオシマザクラのように似た桜は、角度や光によって判定が揺れるため、
+          数秒間の変化を見ながら確認できます。
+        </p>
+      </header>
+
+      <section id="qrSection" class="card hidden">
+        <h2>この桜について</h2>
+        <div id="treeInfo"></div>
+      </section>
+
+      <section class="card">
+        <h2>1) リアルタイムAI判定</h2>
+
+        <p class="hint">
+          「リアルタイム判定開始」を押して、桜の花にカメラを向けてください。
+          Teachable Machineのプレビュー画面のように、判定率のバーが動きます。
+        </p>
+
+        <div class="button-row">
+          <button id="startRealtimeBtn" type="button">
+            リアルタイム判定開始
+          </button>
+
+          <button id="stopRealtimeBtn" type="button" disabled>
+            停止
+          </button>
+
+          <button id="judge3SecBtn" type="button" disabled>
+            この状態で3秒判定
+          </button>
+        </div>
+
+        <div id="cameraBox" class="camera-box hidden">
+          <video
+            id="cameraVideo"
+            autoplay
+            playsinline
+            muted
+          ></video>
+
+          <div class="camera-guide">
+            花を中央に大きく入れてください
+          </div>
+        </div>
+
+        <canvas id="cameraCanvas" class="hidden"></canvas>
+
+        <div id="liveTop" class="live-top">
+          カメラ開始後、ここに現在のトップ判定が表示されます。
+        </div>
+
+        <div id="bars" class="bars"></div>
+      </section>
+
+      <section class="card">
+        <h2>2) 写真を選んで1回判定</h2>
+
+        <input id="imageInput" type="file" accept="image/*" />
+
+        <p class="hint">
+          カメラが使えない場合は、スマホで撮った写真をここで選んで判定できます。
+        </p>
+
+        <img id="preview" alt="プレビュー" />
+      </section>
+
+      <section class="card">
+        <h2>3) AI判定結果</h2>
+        <div id="status" class="status">モデル読み込み中…</div>
+        <div id="result" class="result"></div>
+      </section>
+
+      <section class="card">
+        <h2>4) 観察ポイント</h2>
+        <div id="advice" class="advice">
+          カメラ判定または写真判定をすると、観察ポイントが表示されます。
+        </div>
+      </section>
+
+      <footer class="foot">
+        <small>
+          ※このアプリは学習用の試作品です。桜の正式な同定は専門資料や専門家の確認が必要です。
+        </small>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+    <script src="./app.js?v=2"></script>
+  </body>
+</html>
